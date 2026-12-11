@@ -49,3 +49,18 @@ if (finder) finder.onchange = () => {
 
 // Phones: footer groups start folded.
 if (matchMedia('(max-width:640px)').matches) document.querySelectorAll('.fold').forEach(d => d.open = false);
+
+// Degree tabs on the home page (arrow keys move between tabs).
+document.querySelectorAll('.tabs').forEach(box => {
+  const tabs = [...box.querySelectorAll('[role=tab]')];
+  const pick = (i, focus) => tabs.forEach((t, j) => {
+    t.setAttribute('aria-selected', i === j); t.tabIndex = i === j ? 0 : -1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden = i !== j;
+    if (focus && i === j) t.focus();
+  });
+  tabs.forEach((t, i) => {
+    t.onclick = () => pick(i);
+    t.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) pick((i + d + tabs.length) % tabs.length, true); };
+  });
+  pick(0);
+});
