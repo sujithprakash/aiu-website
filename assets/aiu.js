@@ -31,13 +31,23 @@
   mn.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { if (!wide()) setDrawer(false); closeAll(); }));
   addEventListener('scroll', () => hdr.classList.toggle('sh', scrollY > 8), { passive: true });
 
-  // Home: filter programs by level.
-  const pf = document.querySelector('.pf');
-  if (pf) pf.onclick = e => {
-    const b = e.target.closest('button'); if (!b) return;
-    pf.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-    document.querySelectorAll('.pc').forEach(c => c.hidden = b.dataset.l !== 'all' && c.dataset.l !== b.dataset.l);
-  };
+  // Home: program level tabs.
+  const tl = document.querySelector('.lt');
+  if (tl) {
+    const tabs = [...tl.querySelectorAll('[role=tab]')];
+    const pick = t => tabs.forEach(x => {
+      const on = x === t;
+      x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+    tabs.forEach((t, i) => {
+      t.onclick = () => pick(t);
+      t.onkeydown = e => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; pick(n); n.focus(); }
+      };
+    });
+  }
 })();
 
 document.querySelectorAll('[data-arr]').forEach(b => b.onclick = () =>
