@@ -31,6 +31,16 @@
   mn.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { if (!wide()) setDrawer(false); closeAll(); }));
   addEventListener('scroll', () => hdr.classList.toggle('sh', scrollY > 8), { passive: true });
 
+  // Program pages: highlight the section in view.
+  const lk = [...document.querySelectorAll('.sub2 .lk a')];
+  if (lk.length && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      lk.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+      const on = lk.find(a => a.classList.contains('on')); if (on) on.parentElement.scrollTo({ left: on.offsetLeft - 20, behavior: 'smooth' });
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    lk.forEach(a => { const t = document.querySelector(a.getAttribute('href')); if (t) io.observe(t); });
+  }
   // Home: program level tabs.
   const tl = document.querySelector('.lt');
   if (tl) {
