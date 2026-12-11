@@ -313,3 +313,23 @@ main>.hh,main>.in,main>.lph{margin-bottom:0}
 a[href^="mailto:"]{overflow-wrap:anywhere;word-break:break-word}
 @media(min-width:1001px){.hdr .in2{position:relative}.mn>li:first-child{position:static}.dd.mega{left:var(--pad);right:var(--pad);width:auto}}
 @media(max-width:1000px){.mn>li.mob>a.btn{justify-content:center;padding:12px 24px;font-size:16px;border:2px solid var(--red);border-radius:var(--r);color:#fff}.mn>li.mob>a.btn.w{color:var(--navy);border-color:var(--navy)}}
+
+/* Fast-forward chevrons motif */
+:root{--ff:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 340' fill='none' stroke='%23b41c1c' stroke-width='2.6' stroke-linejoin='round'%3E%3Cpath d='M4 4h56q8 0 12 7l50 150q3 9 0 18l-50 150q-4 7-12 7H4l55-166z'/%3E%3Cpath d='M76 4h56q8 0 12 7l50 150q3 9 0 18l-50 150q-4 7-12 7H76l55-166z'/%3E%3C/svg%3E")}
+.hh,.in,.lph{position:relative}
+.hh .ph:before,.in .ph:before,.lph .fm:before,.in.solo:after{content:"";position:absolute;z-index:3;pointer-events:none;background:var(--ff) no-repeat center/contain;aspect-ratio:200/340;animation:ff .9s cubic-bezier(.2,.7,.2,1) both .2s}
+.hh .ph:before{height:62%;left:-72px;top:56%}
+.in .ph{overflow:visible;position:relative}.in .ph img{border-radius:var(--r)}
+.in .ph:before{height:78%;left:-62px;top:48%}
+.lph .fm{position:relative}.lph .fm>*{position:relative;z-index:4}
+.lph .fm:before{height:300px;left:-120px;top:52%}
+.in.solo:after{height:260px;right:9%;top:30%}
+@keyframes ff{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.hh .ph:before,.in .ph:before,.lph .fm:before,.in.solo:after{animation:none}}
+@media(max-width:1000px){
+  .hh .ph:before,.in .ph:before{height:150px;left:auto;right:18px;top:auto;bottom:-70px}
+  .lph .fm:before{display:none}
+  .in.solo:after{height:130px;right:16px;top:auto;bottom:-56px}
+}
+@media(min-width:1001px){.hh .badge{left:auto;right:28px;border-left:0;border-right:4px solid var(--red)}}
+@media(max-width:760px){.hh .ph:before,.in .ph:before,.lph .fm:before,.in.solo:after{display:none}}
