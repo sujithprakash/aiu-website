@@ -93,7 +93,7 @@
       form.dataset.brochure = a.dataset.brochure || '';
       form.querySelector('button').textContent = a.dataset.brochure ? 'Get the brochure' : 'Submit enquiry';
       form.querySelector('.status').textContent = '';
-      const want = { dba: 'DBA in Strategic Leadership', mba: 'MBA in International Business', ms: 'MS in Data Analytics' }[a.dataset.progSel];
+      const want = {"dba": "DBA in Strategic Leadership", "edd": "Doctor of Education (EdD)", "phd-it": "PhD in Information Technology", "mba": "MBA in International Business", "ms": "MS in Data Analytics", "med": "Master of Education (MEd)", "bba": "Bachelor of Business Administration", "bsit": "BS in Information Technology", "cert-agentic-ai": "Professional Certificate in Agentic AI", "cert-ai-finance": "Advanced Certificate in AI for Accounting & Finance", "cert-data-analytics": "Professional Certificate in Data Analytics", "certificates": "Short course (non-credit)"}[a.dataset.progSel];
       if (want) form.elements.program.value = want;
       document.querySelector('.nudge')?.remove();
       box.showModal();

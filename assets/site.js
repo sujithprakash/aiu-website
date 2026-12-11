@@ -36,15 +36,27 @@ if (finder) finder.onchange = () => {
   const d = new FormData(finder), q = d.get('q'), g = d.get('g'), out = document.querySelector('#fit');
   if (!q || !g) return;
   const P = {
-    r: ['dba.html', 'DBA in Strategic Leadership', 'Built for professionals with a master’s degree who want research and leadership depth.'],
-    i: ['mba.html', 'MBA in International Business', 'Develops global business expertise, strategic thinking and cross-cultural management.'],
-    d: ['ms.html', 'MS in Data Analytics', 'Develops data tools, machine learning and analytical research. A quantitative bachelor’s, or two years of related work, is needed.']
+    dba: ['DBA in Strategic Leadership', 'Built for professionals with a master’s degree who want research and leadership depth.'],
+    mba: ['MBA in International Business', 'Develops global business expertise, strategic thinking and cross-cultural management.'],
+    ms: ['MS in Data Analytics', 'Develops data tools, machine learning and analytical research. A quantitative bachelor’s, or two years of related work, is needed.'],
+    edd: ['Doctor of Education (EdD)', 'For experienced educators and leaders with a master’s degree and five or more years of experience.'],
+    'phd-it': ['PhD in Information Technology', 'Research-intensive, for IT professionals with a master’s degree and five or more years of experience.'],
+    med: ['Master of Education (MEd)', 'For education professionals with a bachelor’s degree, with three specializations.'],
+    bba: ['Bachelor of Business Administration', '120 credits, fully online, with five business specializations.'],
+    bsit: ['BS in Information Technology', '120 credits, fully online, with specializations in AI, data analytics, cybersecurity and networking.'],
+    certificates: ['Certificates and short courses', 'Non-credit online programs in AI, data and FinTech, each under 40 hours. No degree needed.']
   };
-  if (q === 'n') { out.innerHTML = '<h3>Talk to admissions first</h3><p>Our programs need at least a bachelor’s degree. Our team can advise on next steps.</p><a class="btn w" href="contact.html#form" data-lead="Request information" data-prog-sel="" data-src="program finder">Request information</a>'; return; }
-  let key = g, note = '';
-  if (g === 'r' && q === 'b') { key = 'i'; note = ' The DBA requires a master’s degree, so the MBA can come first.'; }
-  const [u, t, p] = P[key];
-  out.innerHTML = `<h3>${t}</h3><p>${p}${note} Admission is subject to review.</p><div class="btns"><a class="btn w" href="${u}">View program</a><a class="btn w" href="contact.html#form" data-lead="Talk to an advisor" data-prog-sel="${u.split(".")[0]}" data-src="program finder">Talk to an advisor</a></div>`;
+  const M = { m: { r: 'dba', i: 'mba', d: 'ms', e: 'edd', t: 'phd-it', s: 'certificates' },
+              b: { r: 'mba', i: 'mba', d: 'ms', e: 'med', t: 'ms', s: 'certificates' },
+              h: { r: 'bba', i: 'bba', d: 'bsit', e: 'bba', t: 'bsit', s: 'certificates' },
+              n: { r: 'certificates', i: 'certificates', d: 'certificates', e: 'certificates', t: 'certificates', s: 'certificates' } };
+  const k = M[q][g], [t, p] = P[k];
+  let note = '';
+  if (q === 'b' && g === 'r') note = ' The DBA requires a master’s degree, so the MBA can come first.';
+  if (q === 'b' && g === 't') note = ' The PhD in IT requires a master’s degree.';
+  if (q === 'h' && g === 'e') note = ' The Master of Education needs a bachelor’s degree first.';
+  if (q === 'n') note = ' Our degrees need at least a high school diploma or GED. Admissions can advise on next steps.';
+  out.innerHTML = `<h3>${t}</h3><p>${p}${note} Admission is subject to review.</p><div class="btns"><a class="btn w" href="${k}.html">View program</a><a class="btn w" href="contact.html#form" data-lead="Talk to an advisor" data-prog-sel="${k}" data-src="program finder">Talk to an advisor</a></div>`;
 };
 
 // Phones: footer groups start folded.
