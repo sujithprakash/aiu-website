@@ -244,3 +244,21 @@ h1,h2,h3{letter-spacing:-.025em}h1,h2{font-weight:700}h1 em,h2 em{font-weight:40
 .top .r .apply{background:var(--red)}.top .r .apply:hover{background:var(--navy)}
 .lph .lead,.endf .lead{border-top-color:var(--red)}
 .btn{background:var(--navy)}.btn:hover{background:var(--red)}.btn.w{background:#fff;color:var(--navy)}.btn.w:hover{background:var(--tint)}.btn.o,.btn.o2{background:none}.btn.o2:hover{background:var(--navy);color:#fff}.in .btn.w,.lph .btn.w{background:var(--navy);color:#fff}.lph .btns .btn.w+.btn.w{background:none;color:var(--navy)}
+/* Degree comparison */
+.cmpw{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff}
+.cmpt{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15.500px;line-height:1.5}
+.cmpt th,.cmpt td{padding:18px 22px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+.cmpt thead th{border-top:0;background:var(--navy);color:#fff;padding:22px}.cmpt thead th b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em}.cmpt thead th small{font-size:14px;color:#c6d6ee}
+.cmpt thead th:first-child{width:18%;background:var(--navy)}
+.cmpt tbody th{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red);background:#f3f6fb}
+.cmpt td{color:var(--ink)}.cmpt tbody tr:nth-child(-n+3) td{font-weight:700;color:var(--navy);font-size:16.500px}
+.cmpt td+td,.cmpt th+td{border-left:1px solid var(--line)}
+.cmpt .more{font-weight:700;color:var(--red)}.cmpt .more:hover{text-decoration:underline}
+.note2{font-size:14px;color:var(--mute);margin-top:14px}
+.cmpm{display:none}
+@media(max-width:760px){.cmpw{display:none}.cmpm{display:grid;gap:12px}
+.cmpm details{border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden}
+.cmpm summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:10px;padding:18px 20px;background:var(--navy);color:#fff}.cmpm summary::-webkit-details-marker{display:none}
+.cmpm summary b{font-size:22px;font-weight:800}.cmpm summary small{color:#c6d6ee;font-size:14px;flex:1}.cmpm summary:after{content:"+";font-size:24px;line-height:1;color:#fff}.cmpm details[open] summary:after{content:"−"}
+.cmpm dl{margin:0;padding:6px 20px 4px}.cmpm dt{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin-top:14px}.cmpm dd{margin:3px 0 0;font-size:15.500px}
+.cmpm .more{display:block;padding:16px 20px 20px;font-weight:700;color:var(--red)}}
